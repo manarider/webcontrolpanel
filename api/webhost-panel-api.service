@@ -1,0 +1,21 @@
+[Unit]
+Description=NSM Webhost Control Panel Backend API
+After=network.target postgresql.service webhost-agent.service
+
+[Service]
+Type=simple
+User=webhostpanel
+Group=webhostpanel
+WorkingDirectory=/opt/webhost-panel/api
+EnvironmentFile=/opt/webhost-panel/api/.env
+ExecStart=/usr/bin/node /opt/webhost-panel/api/src/index.js
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadOnlyPaths=/opt/webhost-panel/api
+ReadWritePaths=/opt/webhost-panel/tmp_uploads
+
+[Install]
+WantedBy=multi-user.target

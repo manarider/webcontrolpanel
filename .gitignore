@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+api/node_modules/
+web/node_modules/
+web/dist/
+agent/bin/
+
+
+# Secrets & runtime data
+.env
+.git
+api/.db_pass
+tmp_uploads/
+agent/internal/files/.git
+
+# Demo archive
+oob-app.zip

@@ -1,0 +1,19 @@
+[Unit]
+Description=NSM Webhost Privileged System Agent
+After=network.target postgresql.service mongod.service nginx.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/opt/webhost-panel/agent/bin/webhost-agent
+Restart=always
+RestartSec=3
+Environment=AGENT_SOCKET=/run/webhost-agent.sock
+
+# Hardening
+NoNewPrivileges=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
