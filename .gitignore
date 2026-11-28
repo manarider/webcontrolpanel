@@ -8,7 +8,6 @@ agent/bin/
 
 # Secrets & runtime data
 .env
-.git
 api/.db_pass
 tmp_uploads/
 agent/internal/files/.git
